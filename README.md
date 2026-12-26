@@ -3,7 +3,7 @@
 # 🧑‍💻 MyCVBuilder
 ### Real-Time Developer CV & Portfolio Engine with Dynamic ATS Scoring
 
-[![Live App](https://img.shields.io/badge/Live_App-my--cv--builder.doniyorlab.uz-00FFCC?style=for-the-badge&logo=vercel)](https://my-cv-builder.doniyorlab.uz/)
+[![Live App](https://img.shields.io/badge/Live_App-my--cv--builder.doniyorweb.uz-00FFCC?style=for-the-badge&logo=vercel)](https://my-cv-builder.doniyorweb.uz/)
 [![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
@@ -11,7 +11,7 @@
 
 **MyCVBuilder** is a high-performance, client-side resume generation platform featuring real-time A4 preview, dynamic ATS readability heuristics, 6 customizable templates, dark/light themes, and zero-server PDF compilation.
 
-🌐 **Live Application:** [my-cv-builder.doniyorlab.uz](https://my-cv-builder.doniyorlab.uz/)
+🌐 **Live Application:** [my-cv-builder.doniyorweb.uz](https://my-cv-builder.doniyorweb.uz/)
 
 </div>
 
