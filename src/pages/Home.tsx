@@ -42,13 +42,13 @@ export const Home = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 dark:from-gray-900 dark:to-gray-800">
+    <div className="min-h-screen bg-stone-100 dark:bg-gray-900">
       <SkipToContent />
       <Toaster toasts={toasts} removeToast={removeToast} />
 
       {/* Header */}
       <header
-        className="bg-white shadow-lg border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700"
+        className="bg-white border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700"
         role="banner"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -66,7 +66,7 @@ export const Home = () => {
                   MyCVBuilder
                 </h1>
                 <p className="text-xs text-gray-500 dark:text-gray-400">
-                  Professional CV yaratish platformasi
+                  CV yaratish va PDF yuklash
                 </p>
               </div>
             </div>
@@ -170,6 +170,51 @@ export const Home = () => {
         </div>
       </header>
 
+      {/* Intro */}
+      {viewMode === "form" && (
+        <section className="bg-blue-800 text-white dark:bg-blue-950" aria-labelledby="intro-title">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid items-center gap-10 md:grid-cols-[1fr_auto]">
+            <div className="max-w-2xl">
+              <h2 id="intro-title" className="text-3xl sm:text-5xl font-bold leading-[1.08] tracking-tight">
+                CV'ingizni to'ldiring, PDF qilib yuklab oling
+              </h2>
+              <p className="mt-4 text-base sm:text-lg text-blue-100">
+                Ro'yxatdan o'tish shart emas. Yozganingiz brauzeringizda saqlanadi va tanlangan shablonda darhol ko'rinadi.
+              </p>
+              <ol className="mt-7 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium">
+                {["Ma'lumot kiriting", "6 ta shablondan birini tanlang", "PDF yuklab oling"].map((step, i) => (
+                  <li key={step} className="flex items-center gap-2">
+                    <span className="grid h-7 w-7 place-items-center rounded-full bg-amber-300 text-blue-950 font-bold">
+                      {i + 1}
+                    </span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            {/* A sheet of the finished document */}
+            <div className="hidden md:block w-48 lg:w-56 aspect-[1/1.414] rotate-3 rounded-sm bg-white p-4 shadow-2xl" aria-hidden="true">
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 rounded-full bg-blue-200" />
+                <div className="space-y-1.5">
+                  <div className="h-2.5 w-24 rounded bg-gray-800" />
+                  <div className="h-1.5 w-16 rounded bg-blue-600" />
+                </div>
+              </div>
+              {[3, 4, 3].map((lines, block) => (
+                <div key={block} className="mt-4 space-y-1.5">
+                  <div className="h-2 w-14 rounded bg-blue-800" />
+                  {Array.from({ length: lines }, (_, line) => (
+                    <div key={line} className="h-1.5 rounded bg-gray-200" style={{ width: `${100 - line * 12}%` }} />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Main Content */}
       <main
         id="main-content"
@@ -181,16 +226,6 @@ export const Home = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Left Panel - Form */}
             <div className="space-y-6">
-              <div className="card p-6 animate-fade-in">
-                <h2 className="text-xl font-bold text-gray-800 dark:text-gray-100 mb-2">
-                  CV Ma'lumotlari
-                </h2>
-                <p className="text-gray-600 dark:text-gray-400">
-                  Quyidagi bo'limlarni to'ldiring va o'ng tomonda real-time
-                  preview ko'rasiz
-                </p>
-              </div>
-
               <PersonalInfoSection />
               <AboutMeSection />
               <SocialsSection />
@@ -253,7 +288,7 @@ export const Home = () => {
             </div>
 
             <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mb-4">
-              Professional CV yaratish uchun eng yaxshi platforma
+              CV yaratish va PDF yuklash uchun oddiy vosita
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-6 text-xs sm:text-sm text-gray-500 dark:text-gray-400 mb-4">
@@ -287,7 +322,7 @@ export const Home = () => {
                 |
               </span>
               <a
-                href="https://github.com/doniyor-musayev"
+                href="https://github.com/MusayevDoniyor"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1 text-gray-600 hover:text-primary-600 dark:text-gray-400 dark:hover:text-primary-400 transition-colors"
